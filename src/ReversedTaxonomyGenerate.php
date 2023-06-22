@@ -57,10 +57,10 @@ foreach ($taxonomy as $line) {
     $newgroup = slug(substr($line['key'], 0, strpos($line['key'], '/')));
     if ($group !== $newgroup) {
         $group = $newgroup;
-        $taxonomy_array[$line['group']] = ['slug' => $group];
+        $taxonomy_array[strtolower($line['group'])] = ['slug' => $group];
     }
     $role = slug(substr($line['key'], strpos($line['key'], '/') + 1));
-    $taxonomy_array[$line['group']]['roles'][$line['role']] = ['slug' => $role];
+    $taxonomy_array[strtolower($line['group'])]['roles'][strtolower($line['role'])] = ['slug' => $role];
 }
 
 $currentYear = date("Y");
